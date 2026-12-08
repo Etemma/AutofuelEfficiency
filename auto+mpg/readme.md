@@ -40,7 +40,7 @@ The following steps were performed:
 
 The imputed horsepower values were estimates based on comparable observations, not verified factory specifications.
 
-The dataset was divided into training and testing sets using an 80:20 split, with "random_state=42".
+The dataset was divided into training and testing sets using an 80:20 split, with "random_state=10".
 
 - Training observations: 318
 - Testing observations: 80
@@ -53,10 +53,10 @@ The exploratory analysis examined the distribution of MPG and relationships betw
 
 - Average fuel efficiency was approximately 23.5 MPG.
 - Median MPG was 23.
-- MPG ranged from 9 to 46.
+- MPG ranged from 9 to 46.6.
 - The target variable showed a positive skew.
 - Vehicle weight had the strongest negative correlation with MPG (approximately -0.83).
-- Displacement (-0.804), cylinders (-0.775) and horsepower (-0.774) also had strong negative correlations with MPG.
+- Displacement (-0.804), cylinders (-0.775) and horsepower (-0.776) also had strong negative correlations with MPG.
 - Model year showed a positive correlation with MPG (approximately 0.579).
 
 The findings suggest that heavier vehicles and vehicles with larger engines generally have lower fuel efficiency in this dataset.
@@ -90,30 +90,30 @@ A preprocessing pipeline was implemented using:
 One-hot encoding was applied to the categorical variables, while the remaining numerical features were passed through unchanged.
 
 Metric| Result
-R²| 0.8038
-MAE| 2.712
+R²| 0.8039
+MAE| 2.711
 RMSE| 3.463
 
-The model explained approximately 80.38% of the variation in MPG on the test set.
+The model explained approximately 80.39% of the variation in MPG on the test set.
 
 ### 3. Random Forest Regression
 
 A Random Forest model was trained using the same preprocessing pipeline.
 
 Metric| Result
-R²| 0.867
-MAE| 2.118
-RMSE| 2.851
+R²| 0.868
+MAE| 2.080
+RMSE| 2.841
 
-The Random Forest outperformed Linear Regression in R² and RMSE, although Linear Regression achieved a slightly lower MAE.
+The Random Forest outperformed Linear Regression on R², MAE and RMSE.
 
 ## Model Comparison
 
 Model| R²| MAE| RMSE
 Dummy Regressor| -0.0056| 6.645| 7.841
-Linear Regression| 0.8038| 2.712| 3.463
-Random Forest| 0.867| 2.118| 2.851
-Tuned Random Forest| 0.8663| 2.12| 2.859
+Linear Regression| 0.8039| 2.711| 3.463
+Random Forest| 0.868| 2.080| 2.841
+Tuned Random Forest| 0.8668| 2.109| 2.854
 
 Model Tuning and Overfitting
 
@@ -124,14 +124,14 @@ The Random Forest model was tuned by adjusting:
 - "min_samples_split=10"
 - "min_samples_leaf=5"
 
-The original model had a training R² of 0.981 and a testing R² of 0.867.
+The original model had a training R² of 0.982 and a testing R² of 0.868.
 
 After tuning:
 
 - Training R²: 0.934
-- Testing R²: 0.8663
+- Testing R²: 0.8668
 
-The difference between training and testing performance decreased from approximately 0.114 to 0.0677.
+The difference between training and testing performance decreased from approximately 0.114 to 0.068.
 
 This indicates reduced overfitting, although the tuned model did not improve test-set performance.
 
@@ -157,16 +157,16 @@ Residual = Actual MPG − Predicted MPG
 The tuned model produced:
 
 - Mean residual: approximately -0.55
-- Median residual: approximately -0.39
+- Median residual: approximately -0.37
 - Residual standard deviation: approximately 2.8
-- Minimum residual: -7.94
-- Maximum residual: 8.489
+- Minimum residual: -7.79
+- Maximum residual: 8.515
 
 The mean residual suggests slight overprediction on average, while the range indicates that some individual predictions still have substantial errors.
 
 Conclusion
 
-Random Forest Regression produced the strongest overall test-set performance, achieving an R² of approximately 0.867 and an RMSE of 2.851.
+Random Forest Regression produced the strongest overall test-set performance, achieving an R² of approximately 0.868 and an RMSE of 2.841.
 
 The project demonstrated the importance of data cleaning, appropriate treatment of categorical variables, preprocessing pipelines, baseline comparisons, model evaluation and hyperparameter tuning.
 
